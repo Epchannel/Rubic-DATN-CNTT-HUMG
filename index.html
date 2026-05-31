@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Phiếu chấm đồ án tốt nghiệp - Trường Đại Học Mỏ Địa Chất - Ngành Công Nghệ Thông Tin">
+  <title>Phiếu Chấm ĐATN | ĐH Mỏ - Địa Chất</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ========== Header ========== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="header-school">Trường Đại Học Mỏ - Địa Chất · Khoa CNTT</span>
+        <h1 class="header-title">📋 Phiếu Chấm Đồ Án Tốt Nghiệp</h1>
+      </div>
+      <div class="header-actions">
+        <div class="theme-toggle" id="theme-toggle" title="Chuyển Dark/Light mode" role="button" tabindex="0" aria-label="Toggle theme">
+          <div class="theme-toggle-thumb">☀️</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== Main Content ========== -->
+  <main class="main-container">
+
+    <!-- ===== Left Panel: Raw Text Input ===== -->
+    <aside class="input-panel">
+      <div class="card">
+        <div class="card-header">
+          <span class="icon">📝</span>
+          <h2>Nhập Raw Text</h2>
+        </div>
+        <div class="card-body">
+          <textarea
+            class="raw-text-area"
+            id="raw-text"
+            placeholder="Paste nội dung raw text vào đây...&#10;&#10;Ví dụ:&#10;Hội đồng: 01&#10;Họ tên SV: Nguyễn Văn A&#10;MSSV: 2051012345&#10;Tên đề tài: Xây dựng hệ thống quản lý..."
+            aria-label="Raw text input"
+          ></textarea>
+
+          <!-- Parse Preview -->
+          <div class="parse-preview" id="parse-preview"></div>
+
+          <!-- Buttons -->
+          <div class="btn-group">
+            <button class="btn btn-primary btn-block" id="btn-parse">
+              🔍 Parse & Fill
+            </button>
+            <button class="btn btn-outline" id="btn-clear" title="Xóa nội dung">
+              🗑️
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student List Card -->
+      <div class="card mt-lg" id="student-list-card" style="display: none;">
+        <div class="card-header">
+          <span class="icon">👥</span>
+          <h2>Danh Sách Sinh Viên (<span id="student-count">0</span>)</h2>
+        </div>
+        <div class="card-body" style="padding: 0;">
+          <div class="student-list" id="student-list-container">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="card-footer" style="padding: var(--space-md); border-top: 1px solid var(--border-color); display: flex; gap: var(--space-sm);">
+            <button class="btn btn-success btn-block" id="btn-export-all" style="margin-top: 0;">
+              🗂️ Xuất Tất Cả Excel
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== Right Panel: Rubric Form ===== -->
+    <section class="form-panel">
+
+      <!-- Student Info Card -->
+      <div class="card">
+        <div class="card-header">
+          <span class="icon">🎓</span>
+          <h2>Thông Tin Sinh Viên</h2>
+        </div>
+        <div class="card-body">
+          <div class="student-info">
+            <div class="form-group">
+              <label class="form-label" for="input-hoidong">Hội đồng</label>
+              <input type="text" class="form-input" id="input-hoidong" placeholder="VD: 01">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-mssv">MSSV</label>
+              <input type="text" class="form-input" id="input-mssv" placeholder="VD: 2051012345">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-hoten">Họ tên sinh viên</label>
+              <input type="text" class="form-input" id="input-hoten" placeholder="VD: Nguyễn Văn A">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label" for="input-detai">Tên đề tài</label>
+              <input type="text" class="form-input" id="input-detai" placeholder="VD: Xây dựng hệ thống quản lý...">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rubric Table Card -->
+      <div class="card">
+        <div class="card-header">
+          <span class="icon">📊</span>
+          <h2>Bảng Tiêu Chí Đánh Giá</h2>
+          <div style="margin-left: auto;">
+            <button class="btn btn-outline" id="btn-reset-scores" title="Reset tất cả điểm" style="padding: 6px 12px; font-size: 0.75rem;">
+              🔄 Reset điểm
+            </button>
+          </div>
+        </div>
+        <div class="card-body" style="padding: 0;">
+          <div class="rubric-table-wrapper">
+            <table class="rubric-table">
+              <thead>
+                <tr>
+                  <th>Tiêu chí</th>
+                  <th class="score-level-fail">Không đạt (&lt;5)</th>
+                  <th class="score-level-pass">Đạt (5-6)</th>
+                  <th class="score-level-good">Khá (7-8)</th>
+                  <th class="score-level-excellent">Tốt/Xuất sắc (9-10)</th>
+                  <th>Điểm</th>
+                  <th>Trọng số</th>
+                  <th>Điểm QĐ</th>
+                </tr>
+              </thead>
+              <tbody id="rubric-tbody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Score Card -->
+      <div class="card">
+        <div class="card-body">
+          <div class="total-section">
+            <div class="total-score-display">
+              <span class="total-label">Tổng điểm:</span>
+              <span class="total-value" id="total-score">0.0</span>
+              <span class="total-max">/ 10</span>
+            </div>
+            <div>
+              <span class="grade-badge grade-fail" id="grade-badge">❌ Chưa chấm</span>
+            </div>
+          </div>
+          <div class="score-progress">
+            <div class="score-progress-bar" id="score-progress-bar"></div>
+          </div>
+
+          <div class="btn-group mt-lg">
+            <button class="btn btn-success btn-block" id="btn-export">
+              📥 Xuất File Excel (.xlsx)
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="libs/xlsx.full.min.js"></script>
+  <script src="js/rubric-data.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/excel-export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
